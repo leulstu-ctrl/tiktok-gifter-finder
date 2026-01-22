@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok High-Level Gifters</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .container { max_width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #333; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .level { font-weight: bold; color: #d63384; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>High Level Gifters (>30)</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Level</th>
+                    <th>Username</th>
+                    <th>Nickname</th>
+                    <th>Last Seen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gifter in gifters %}
+                <tr>
+                    <td class="level">{{ gifter.gifter_level }}</td>
+                    <td><a href="https://www.tiktok.com/@{{ gifter.unique_id }}" target="_blank">@{{ gifter.unique_id }}</a></td>
+                    <td>{{ gifter.nickname }}</td>
+                    <td>{{ gifter.last_seen.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No gifters found yet. Run the scanner!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
